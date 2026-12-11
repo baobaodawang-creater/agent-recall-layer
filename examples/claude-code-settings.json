@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "/path/to/venv/bin/python -m agent_recall.parity_hook claude SessionStart" },
+          { "type": "command", "command": "/path/to/venv/bin/python -m agent_recall.capture --scan-backfill", "async": true }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "/path/to/venv/bin/python -m agent_recall.recall_hook", "timeout": 5 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "/path/to/venv/bin/python -m agent_recall.capture --hook" }
+        ]
+      }
+    ]
+  }
+}

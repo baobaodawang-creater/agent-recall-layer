@@ -1,0 +1,32 @@
+{
+  "archive_dir": "~/data/agent-archive",
+  "cache_dir": "~/.cache/agent-recall",
+  "claude_projects_dir": "~/.claude/projects",
+  "user_label": "User",
+  "assistant_label": "Claude",
+  "sources": [
+    ["archive", "~/data/agent-archive/sessions/*.md"],
+    ["memory", "~/data/agent-notes/*.md"]
+  ],
+  "exclude_ranges": [
+    ["2026-01-05_0a1b2c3d_p02.md", 120, null]
+  ],
+  "private_patterns": ["project[\\s_-]*nightjar"],
+  "no_inject_dirs": ["~/work/clients"],
+  "recall_skip_files": ["recall-hook-notes.md"],
+  "index_tags": {
+    "inventory": {"keywords": ["inventory", "SKU", "stock count"], "min_hits": 2}
+  },
+  "startup_memory": [
+    {"title": "Notes index", "path": "~/data/agent-notes/INDEX.md", "hosts": ["codex", "codex-expanded", "gemini"], "max_chars": 32000}
+  ],
+  "compact_priority_sections": ["Active projects"],
+  "timeline_sources": [["Claude", "~/data/agent-archive/sessions"]],
+  "timeline_raw_sources": [["Claude", "~/.claude/projects", "*.jsonl"]],
+  "timeline_exclude": [],
+  "search_groups": [
+    ["archive", ["~/data/agent-archive"], "*.md"],
+    ["claude-raw", ["~/.claude/projects"], "*.jsonl"]
+  ],
+  "recall": {"BM25_FLOOR": -6.0, "MAX_ITEMS": 3}
+}

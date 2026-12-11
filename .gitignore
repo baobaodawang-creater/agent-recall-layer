@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+# local data never belongs in the repo
+*.sqlite
+*.sqlite-*
+config.json

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-recall-layer"
+version = "0.1.0"
+description = "Local verbatim session archive plus rare-name recall hooks for AI coding agents (Claude Code and others)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "jieba>=0.42.1",
+    "opencc-python-reimplemented>=0.1.7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+agent-recall-capture = "agent_recall.capture:main"
+agent-recall-index = "agent_recall.build_index:main"
+agent-recall-hook = "agent_recall.recall_hook:run"
+agent-recall-startup = "agent_recall.parity_hook:run"
+agent-recall-search = "agent_recall.search:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
